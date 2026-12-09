@@ -1,9 +1,6 @@
 @file:Suppress("OPT_IN_USAGE")
 @file:OptIn(ExperimentalAbiValidation::class)
 
-import com.deezer.caupain.model.gradle.GradleStabilityLevel
-import com.deezer.caupain.plugin.DependenciesUpdateTask
-import com.deezer.caupain.policies.StabilityLevelPolicy
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinMultiplatform
 import com.vanniktech.maven.publish.SourcesJar
@@ -22,7 +19,6 @@ plugins {
     alias(libs.plugins.cashapp.burst)
     alias(libs.plugins.detekt)
     alias(libs.plugins.changelog)
-    alias(libs.plugins.caupain)
 }
 
 group = "io.github.bishiboosh"
@@ -60,11 +56,6 @@ kotlin {
     )
 
     sourceSets {
-        androidNativeArm32()
-        androidNativeArm64()
-        androidNativeX64()
-        androidNativeX86()
-
         iosArm64()
         iosSimulatorArm64()
         iosX64()
@@ -84,9 +75,8 @@ kotlin {
         tvosSimulatorArm64()
 
         wasmJs().nodejs()
-        wasmWasi().nodejs()
+        wasmWasi().wasmtime()
 
-        watchosArm32()
         watchosArm64()
         watchosDeviceArm64()
         watchosSimulatorArm64()
@@ -160,14 +150,6 @@ dokka {
     }
 }
 
-caupain {
-    gradleStabilityLevel = GradleStabilityLevel.RC
-    showVersionReferences = true
-    outputs {
-        markdown.enabled = true
-    }
-}
-
 val fromForkedPullRequest = providers
     .gradleProperty("fromForkedPullRequest")
     .map { it.toBoolean() }
@@ -210,8 +192,4 @@ mavenPublishing {
                 "scm:git:ssh://git@github.com:bishiboosh/properties-serializer.git"
         }
     }
-}
-
-tasks.withType<DependenciesUpdateTask> {
-    selectIf(StabilityLevelPolicy)
 }
