@@ -14,6 +14,12 @@
 
 ### Security
 
+## 1.2.0 - 2026-12-09
+
+### Added
+
+- Method to build a `PropertyContainer` from a `Map`
+
 ## 1.1.1 - 2026-08-20
 
 ### Changed
