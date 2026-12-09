@@ -94,6 +94,17 @@ public actual fun PropertyContainer.putAll(from: PropertyContainer) {
 }
 
 /**
+ * Copies all the mappings from the specified map to this property container.
+ * These mappings will replace any mappings that this property container had for any of the keys
+ * currently in the specified map.
+ *
+ * @param from the map from which to copy mappings.
+ */
+public actual fun PropertyContainer.putAll(from: Map<String, String>) {
+    map.putAll(from)
+}
+
+/**
  * Returns a view of this property container as a [MutableMap]
  */
 public actual fun PropertyContainer.asMap(): MutableMap<String, String> = map

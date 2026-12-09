@@ -20,6 +20,7 @@ public final class io/github/bishiboosh/properties/PropertiesKt {
 public final class io/github/bishiboosh/properties/model/PropertyContainerKt {
 	public static final fun asMap (Ljava/util/Properties;)Ljava/util/Map;
 	public static final fun propertyContainerOf ([Lkotlin/Pair;)Ljava/util/Properties;
+	public static final fun putAll (Ljava/util/Properties;Ljava/util/Map;)V
 	public static final fun putAll (Ljava/util/Properties;Ljava/util/Properties;)V
 	public static final fun readPropertyContainer (Lkotlinx/io/Source;)Ljava/util/Properties;
 	public static final fun writePropertyContainer (Lkotlinx/io/Sink;Ljava/util/Properties;)V

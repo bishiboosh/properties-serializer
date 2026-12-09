@@ -68,6 +68,21 @@ class PropertyContainerTest {
     }
 
     @Test
+    fun testPutAllMap() {
+        val propertyContainer = propertyContainerOf(
+            "key1" to "value1",
+            "key2" to "value2"
+        )
+        val map = mapOf(
+            "key3" to "value3"
+        )
+        propertyContainer.putAll(map)
+        assertEquals("value1", propertyContainer.getProperty("key1"))
+        assertEquals("value2", propertyContainer.getProperty("key2"))
+        assertEquals("value3", propertyContainer.getProperty("key3"))
+    }
+
+    @Test
     fun testAsMap() {
         val propertyContainer = propertyContainerOf(
             "key1" to "value1",

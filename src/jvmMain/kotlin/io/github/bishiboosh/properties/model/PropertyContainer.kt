@@ -19,7 +19,7 @@ public actual typealias PropertyContainer = Properties
  */
 public actual fun propertyContainerOf(vararg pairs: Pair<String, String>): PropertyContainer =
     Properties().apply {
-        for ((key, value) in pairs) {
+        for ((val key = first, val value = second) in pairs) {
             setProperty(key, value)
         }
     }
@@ -36,11 +36,22 @@ public actual fun PropertyContainer.putAll(from: PropertyContainer) {
 }
 
 /**
+ * Copies all the mappings from the specified map to this property container.
+ * These mappings will replace any mappings that this property container had for any of the keys
+ * currently in the specified map.
+ *
+ * @param from the map from which to copy mappings.
+ */
+public actual fun PropertyContainer.putAll(from: Map<String, String>) {
+    this.putAll(from)
+}
+
+/**
  * Returns a view of this property container as a map
  */
 @Suppress("UNCHECKED_CAST") // We know keys and values are Strings in this context
 public actual fun PropertyContainer.asMap(): MutableMap<String, String> {
-    val hashTable = this as java.util.Hashtable<String, String>
+    val hashTable = this as Hashtable<String, String>
     return object : MutableMap<String, String> by hashTable {}
 }
 
